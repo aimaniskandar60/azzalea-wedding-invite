@@ -10,6 +10,8 @@
   --border-soft: #ddd3c7;
   --text-strong: #2c251f;
   --text-muted: #6b6257;
+  --gold-accent: #80642e;
+  --gold-border: #c8ae79;
   --teal-50: #e8f7f5;
   --teal-200: #a8ddd8;
   --teal-500: #2faea7;
@@ -46,6 +48,22 @@ h4 {
 
 .font-couple {
   font-family: var(--font-couple), cursive;
+}
+
+.hero-ampersand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: min(100%, 16rem);
+  color: var(--gold-accent);
+}
+
+.hero-ampersand::before,
+.hero-ampersand::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--gold-border);
 }
 
 @keyframes heroHueDriftPrimary {
@@ -166,7 +184,7 @@ h4 {
   position: relative;
   overflow: hidden;
   border-radius: 1.25rem;
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--gold-border);
   box-shadow: 0 20px 45px -34px color-mix(in oklab, var(--blue-500) 45%, transparent);
   transform-origin: center bottom;
 }

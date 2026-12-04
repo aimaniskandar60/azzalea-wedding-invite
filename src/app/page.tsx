@@ -67,7 +67,7 @@ export default function Home() {
             <p className="mx-auto mt-4 max-w-3xl text-base text-[var(--text-muted)] sm:text-lg">{siteContent.introLine}</p>
             <h1 className="mt-8 text-5xl font-semibold leading-tight text-[var(--foreground)] sm:text-7xl">
               <span className="font-couple block font-normal">{bride.name}</span>
-              <span className="font-couple mx-auto mt-6 block font-normal" aria-hidden="true">&</span>
+              <span className="hero-ampersand font-couple mx-auto mt-6 font-normal" aria-hidden="true">&</span>
               <span className="font-couple mt-6 block font-normal">{groom.name}</span>
               <span className="mt-2 block font-sans text-sm text-[var(--text-muted)] sm:text-base">
                 {/* <span className="tracking-[0.02em]">{groom.relationLabel} {groom.parents}</span> */}

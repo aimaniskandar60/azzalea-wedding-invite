@@ -78,10 +78,10 @@ export const siteContent: SiteContent = {
   events: [
     {
       title: "Wedding Ceremony",
-      date: "TBD 2028",
+      date: "10 September 2028",
       venue: "Wedding Venue",
       address: "TBD",
-      mapsUrl: "",
+      mapsUrl: "https://maps.app.goo.gl/ecjsDFn1GK29a12s8",
       calendarUrl:"https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+-+Azzalea+%26+Aiman&dates=20280908T030000Z/20280908T050000Z&details=Join+us+to+celebrate+our+Nikah.&location=9,+Jalan+Rimba+Riang+9/2,+Kota+Damansara,+47810+Petaling+Jaya,+Selangor&sf=true&output=xml",
       schedule: [
         { label: "Guest Arrival", time: "10:30 AM" },
