@@ -1,6 +1,8 @@
 "use client";
 
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
+import { useLocale } from "@/components/locale-provider";
+import { uiMessages } from "@/content/ui-messages";
 
 type BackgroundMusicPlayerProps = {
   src: string;
@@ -16,6 +18,8 @@ export const BackgroundMusicPlayer = forwardRef<BackgroundMusicPlayerHandle, Bac
   { src, defaultVolume = 0.5, isVisible = true },
   ref,
 ) {
+  const { locale } = useLocale();
+  const t = uiMessages[locale];
   const audioRef = useRef<HTMLAudioElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [volume, setVolume] = useState(defaultVolume);
@@ -86,7 +90,7 @@ export const BackgroundMusicPlayer = forwardRef<BackgroundMusicPlayerHandle, Bac
         type="button"
         onClick={togglePlayback}
         className="grid h-9 w-9 place-items-center rounded-full bg-[linear-gradient(135deg,var(--teal-700),var(--blue-700))] text-white transition hover:brightness-110"
-        aria-label={isPlaying ? "Pause background music" : "Play background music"}
+        aria-label={isPlaying ? t.pauseMusic : t.playMusic}
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path
@@ -106,7 +110,7 @@ export const BackgroundMusicPlayer = forwardRef<BackgroundMusicPlayerHandle, Bac
           )}
         </svg>
       </button>
-      <label className="sr-only" htmlFor="background-music-volume">Volume</label>
+      <label className="sr-only" htmlFor="background-music-volume">{t.volume}</label>
       <input
         id="background-music-volume"
         type="range"
@@ -116,7 +120,7 @@ export const BackgroundMusicPlayer = forwardRef<BackgroundMusicPlayerHandle, Bac
         value={volume}
         onChange={(event) => handleVolumeChange(Number(event.target.value))}
         className="h-1.5 w-20 cursor-pointer accent-[var(--blue-700)] sm:w-24"
-        aria-label="Background music volume"
+        aria-label={t.backgroundMusicVolume}
       />
     </div>
   );

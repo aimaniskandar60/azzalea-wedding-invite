@@ -3,6 +3,7 @@
 import { ReactNode, useEffect, useState } from "react";
 import { EnvelopeGate } from "@/components/envelope-gate";
 import { resolveGuestByCode } from "@/content/guest-codes";
+import { uiMessages } from "@/content/ui-messages";
 
 type InviteGateControllerProps = {
   children: ReactNode;
@@ -14,14 +15,14 @@ const ENVELOPE_REVEAL_DELAY_MS = 1250;
 export function InviteGateController({ children, onOpen }: InviteGateControllerProps) {
   const [isOpened, setIsOpened] = useState(false);
   const [isOpening, setIsOpening] = useState(false);
-  const [guestName, setGuestName] = useState("Dear Guest");
+  const [guestName, setGuestName] = useState(uiMessages.ms.dearGuest);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const matchedGuest = resolveGuestByCode(params.get("code"));
 
     if (matchedGuest?.displayName) {
-      setGuestName(matchedGuest.displayName);
+      setGuestName(matchedGuest.displayName.ms);
     }
   }, []);
 

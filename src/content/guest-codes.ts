@@ -1,11 +1,13 @@
+import type { Localized } from "@/content/locale";
+
 export type GuestCodeEntry = {
-  displayName: string;
+  displayName: Localized<string>;
 };
 
 // TODO: Replace these sample entries with your real guest list.
 const guestCodeDirectory: Record<string, GuestCodeEntry> = {
-  AZZA01: { displayName: "Azzalea's Family" },
-  AIMN01: { displayName: "Aiman's Family" },
+  AZZA01: { displayName: { en: "Azzalea's Family", ms: "Keluarga Azzalea" } },
+  AIMN01: { displayName: { en: "Aiman's Family", ms: "Keluarga Aiman" } },
 };
 
 export function resolveGuestByCode(rawCode: string | null): GuestCodeEntry | null {

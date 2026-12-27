@@ -1,15 +1,17 @@
+import type { Localized } from "@/content/locale";
+
 export type EventScheduleItem = {
-  label: string;
-  time: string;
+  label: Localized<string>;
+  time: Localized<string>;
 };
 
 export type EventDetails = {
-  title: string;
-  date: string;
-  venue: string;
-  address: string;
+  title: Localized<string>;
+  date: Localized<string>;
+  venue: Localized<string>;
+  address: Localized<string>;
   mapsUrl: string;
-  calendarUrl?: string;
+  calendarUrl?: Localized<string>;
   schedule: EventScheduleItem[];
 };
 
@@ -26,9 +28,9 @@ export type SiteContent = {
       parents: string;
     };
   };
-  introLine: string;
-  tagline: string;
-  rsvpDeadline: string;
+  introLine: Localized<string>;
+  tagline: Localized<string>;
+  rsvpDeadline: Localized<string>;
   contacts: {
     name: string;
     phone: string;
@@ -50,9 +52,18 @@ export const siteContent: SiteContent = {
       parents: "Murhiz bin Mohd Nor & Anita binti Osman",
     },
   },
-  introLine: "With gratitude to Allah S.W.T., we invite you to the wedding of our daughter",
-  tagline: "Join us for a day of love, celebration, and togetherness.",
-  rsvpDeadline: "TBD",
+  introLine: {
+    en: "With gratitude to Allah S.W.T., we invite you to the wedding of our daughter",
+    ms: "Dengan penuh kesyukuran kepada Allah S.W.T., kami menjemput anda ke majlis perkahwinan puteri kami",
+  },
+  tagline: {
+    en: "Join us for a day of love, celebration, and togetherness.",
+    ms: "Sertai kami dalam hari penuh kasih sayang, keraian, dan kebersamaan.",
+  },
+  rsvpDeadline: {
+    en: "TBD",
+    ms: "Akan dimaklumkan",
+  },
   contacts: [
     {
       name: "Contact Person 1",
@@ -77,16 +88,40 @@ export const siteContent: SiteContent = {
   ],
   events: [
     {
-      title: "Wedding Ceremony",
-      date: "10 September 2028",
-      venue: "Wedding Venue",
-      address: "TBD",
+      title: {
+        en: "Wedding Ceremony",
+        ms: "Majlis Perkahwinan",
+      },
+      date: {
+        en: "10 September 2028",
+        ms: "10 September 2028",
+      },
+      venue: {
+        en: "Wedding Venue",
+        ms: "Tempat Majlis",
+      },
+      address: {
+        en: "TBD",
+        ms: "Akan dimaklumkan",
+      },
       mapsUrl: "https://maps.app.goo.gl/ecjsDFn1GK29a12s8",
-      calendarUrl:"https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+-+Azzalea+%26+Aiman&dates=20280908T030000Z/20280908T050000Z&details=Join+us+to+celebrate+our+Nikah.&location=9,+Jalan+Rimba+Riang+9/2,+Kota+Damansara,+47810+Petaling+Jaya,+Selangor&sf=true&output=xml",
+      calendarUrl: {
+        en: "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+-+Azzalea+%26+Aiman&dates=20280908T030000Z/20280908T050000Z&details=Join+us+to+celebrate+our+Nikah.&location=9,+Jalan+Rimba+Riang+9/2,+Kota+Damansara,+47810+Petaling+Jaya,+Selangor&sf=true&output=xml",
+        ms: "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Majlis+Akad+Nikah+-+Azzalea+%26+Aiman&dates=20280908T030000Z/20280908T050000Z&details=Sertai+kami+meraikan+Nikah+kami.&location=9,+Jalan+Rimba+Riang+9/2,+Kota+Damansara,+47810+Petaling+Jaya,+Selangor&sf=true&output=xml",
+      },
       schedule: [
-        { label: "Guest Arrival", time: "10:30 AM" },
-        { label: "Bride and Groom Arrival", time: "12:00 PM" },
-        { label: "End of Ceremony", time: "4:00 PM" },
+        {
+          label: { en: "Guest Arrival", ms: "Ketibaan Tetamu" },
+          time: { en: "10:30 AM", ms: "10:30 pagi" },
+        },
+        {
+          label: { en: "Bride and Groom Arrival", ms: "Ketibaan Pengantin" },
+          time: { en: "12:00 PM", ms: "12:00 tengah hari" },
+        },
+        {
+          label: { en: "End of Ceremony", ms: "Tamat Majlis" },
+          time: { en: "4:00 PM", ms: "4:00 petang" },
+        },
       ],
     },
   ],

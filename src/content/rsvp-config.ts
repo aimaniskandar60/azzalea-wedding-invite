@@ -8,11 +8,13 @@ export const rsvpConfig = {
     guestName: "1498135098",
     attendance: "877086558",
     guests: "1424661284",
+    wishes: "971786364"
   },
   defaults: {
     guestName: "",
     attendance: "Yes",
     guests: "1",
+    wishes: "",
   },
   guidance: {
     deadline: "September 15, 2026",

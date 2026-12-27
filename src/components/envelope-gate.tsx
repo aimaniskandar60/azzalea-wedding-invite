@@ -1,5 +1,10 @@
 "use client";
 
+import { uiMessages } from "@/content/ui-messages";
+
+// The envelope always opens in Bahasa Melayu, before the language toggle is visible.
+const t = uiMessages.ms;
+
 type EnvelopeGateProps = {
   isOpening: boolean;
   onOpen: () => void;
@@ -10,7 +15,7 @@ export function EnvelopeGate({ isOpening, onOpen, guestName }: EnvelopeGateProps
   return (
     <section
       className={`envelope-screen ${isOpening ? "is-opening" : ""}`}
-      aria-label="Invitation envelope"
+      aria-label={t.envelopeLabel}
     >
       <div className="envelope-stage">
         <div className="envelope-glow" aria-hidden="true" />
@@ -25,7 +30,7 @@ export function EnvelopeGate({ isOpening, onOpen, guestName }: EnvelopeGateProps
 
         <div className="envelope-cta-wrap">
           <button type="button" className="envelope-open-btn" onClick={onOpen} disabled={isOpening}>
-            {isOpening ? "Opening..." : "Open Envelope"}
+            {isOpening ? t.opening : t.openEnvelope}
           </button>
         </div>
       </div>

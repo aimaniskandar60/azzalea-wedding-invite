@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Noto_Naskh_Arabic, Parisienne, Source_Sans_3 } from "next/font/google";
 import { InviteGateController } from "@/components/invite-gate-controller";
+import { LocaleProvider } from "@/components/locale-provider";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
@@ -40,15 +41,17 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="ms"
       className={`${titleFont.variable} ${coupleFont.variable} ${bodyFont.variable} ${arabicFont.variable} h-full scroll-smooth antialiased`}
     >
       <body className="flex min-h-full flex-col bg-[var(--bg-base)] text-[var(--text-strong)]">
-        <InviteGateController>
-          <SiteHeader />
-          {children}
-          <SiteFooter />
-        </InviteGateController>
+        <LocaleProvider>
+          <InviteGateController>
+            <SiteHeader />
+            {children}
+            <SiteFooter />
+          </InviteGateController>
+        </LocaleProvider>
       </body>
     </html>
   );
