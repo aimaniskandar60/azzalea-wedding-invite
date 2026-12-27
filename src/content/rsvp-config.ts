@@ -17,10 +17,19 @@ export const rsvpConfig = {
     wishes: "",
   },
   guidance: {
-    deadline: "September 15, 2026",
-    notes: [
-      "If the form does not load, use the direct RSVP link below.",
-      "If you have urgent updates after submitting, contact the family directly.",
-    ],
+    deadline: {
+      en: "September 15, 2026",
+      ms: "15 September 2026",
+    },
+    notes: {
+      en: [
+        "If the form does not load, use the direct RSVP link below.",
+        "If you have urgent updates after submitting, contact the family directly.",
+      ],
+      ms: [
+        "Jika borang tidak dapat dimuatkan, gunakan pautan RSVP terus di bawah.",
+        "Jika anda mempunyai kemaskini segera selepas menghantar, sila hubungi keluarga secara terus.",
+      ],
+    },
   },
 } as const;
